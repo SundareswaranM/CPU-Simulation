@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CPU Scheduling Simulator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>CPU Scheduling Simulator</h1>
+            <p>Visualize and analyze different CPU scheduling algorithms</p>
+        </header>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Control Panel -->
+            <section class="control-panel">
+                <h2>Process Management</h2>
+                
+                <!-- Process Input Table -->
+                <div class="input-section">
+                    <h3>Add Processes</h3>
+                    <table class="process-table">
+                        <thead>
+                            <tr>
+                                <th>Process ID</th>
+                                <th>Arrival Time</th>
+                                <th>Burst Time</th>
+                                <th>Priority</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="processTableBody">
+                            <!-- Rows will be added dynamically -->
+                        </tbody>
+                    </table>
+                    <button class="btn btn-secondary" id="addProcessBtn">+ Add Process</button>
+                </div>
+
+                <!-- Algorithm Selection -->
+                <div class="algorithm-section">
+                    <h3>Scheduling Algorithm</h3>
+                    <div class="form-group">
+                        <label for="algorithmSelect">Select Algorithm:</label>
+                        <select id="algorithmSelect">
+                            <option value="fcfs">First Come First Serve (FCFS)</option>
+                            <option value="sjf">Shortest Job First (SJF - Non Preemptive)</option>
+                            <option value="priority">Priority Scheduling (Non Preemptive)</option>
+                            <option value="roundrobin">Round Robin</option>
+                        </select>
+                    </div>
+
+                    <!-- Time Quantum Input (visible only for Round Robin) -->
+                    <div class="form-group" id="timeQuantumGroup" style="display: none;">
+                        <label for="timeQuantum">Time Quantum:</label>
+                        <input type="number" id="timeQuantum" min="1" value="2" placeholder="Enter time quantum">
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="button-group">
+                    <button class="btn btn-primary" id="calculateBtn">Calculate Schedule</button>
+                    <button class="btn btn-danger" id="resetBtn">Reset All</button>
+                </div>
+            </section>
+
+            <!-- Results Section -->
+            <section class="results-panel" id="resultsPanel" style="display: none;">
+                <h2>Scheduling Results</h2>
+
+                <!-- Process Table with Results -->
+                <div class="results-section">
+                    <h3>Process Details</h3>
+                    <table class="results-table">
+                        <thead>
+                            <tr>
+                                <th>Process</th>
+                                <th>Arrival Time</th>
+                                <th>Burst Time</th>
+                                <th>Completion Time</th>
+                                <th>Turnaround Time</th>
+                                <th>Waiting Time</th>
+                            </tr>
+                        </thead>
+                        <tbody id="resultsTableBody">
+                            <!-- Results will be filled dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Statistics -->
+                <div class="statistics">
+                    <div class="stat-card">
+                        <span class="stat-label">Average Waiting Time</span>
+                        <span class="stat-value" id="avgWaitingTime">0</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-label">Average Turnaround Time</span>
+                        <span class="stat-value" id="avgTurnaroundTime">0</span>
+                    </div>
+                </div>
+
+                <!-- Gantt Chart -->
+                <div class="gantt-section">
+                    <h3>Gantt Chart</h3>
+                    <div class="gantt-container">
+                        <div class="gantt-chart" id="ganttChart">
+                            <!-- Gantt chart blocks will be added dynamically -->
+                        </div>
+                    </div>
+                    <div class="gantt-timeline" id="ganttTimeline">
+                        <!-- Timeline will be added dynamically -->
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
